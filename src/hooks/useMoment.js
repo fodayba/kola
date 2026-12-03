@@ -2,15 +2,14 @@ import { useEffect, useState } from 'react'
 
 const initial = { moment: 'Sunrise', tone: 'light', icon: 'sunrise', sky: '' }
 
-// Tracks which part of the night is under the header, so the navigation
-// and the time-of-night indicator can follow the story.
+// Tracks which section is under the header, so the navigation and the
+// time-of-day indicator follow the page. Pages load on demand, so new
+// sections are picked up as they appear.
 export default function useMoment(key) {
   const [state, setState] = useState(initial)
 
   useEffect(() => {
-    const sections = [...document.querySelectorAll('[data-moment]')]
-    if (!sections.length) return undefined
-
+    const observed = new WeakSet()
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -26,8 +25,21 @@ export default function useMoment(key) {
       { rootMargin: '0px 0px -90% 0px' },
     )
 
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    const scan = () => {
+      document.querySelectorAll('[data-moment]').forEach((section) => {
+        if (observed.has(section)) return
+        observed.add(section)
+        observer.observe(section)
+      })
+    }
+
+    scan()
+    const mutations = new MutationObserver(scan)
+    mutations.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      mutations.disconnect()
+      observer.disconnect()
+    }
   }, [key])
 
   return state

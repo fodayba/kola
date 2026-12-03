@@ -4,16 +4,24 @@ import PageHero from '../components/PageHero'
 import { pages } from '../content/site'
 import { colors } from '../theme'
 
-// Night turns to dawn as you reach the questions.
-const sunrise = `linear-gradient(to bottom, ${colors.night} 0, ${colors.plum} 220px, ${colors.sunset} 420px, ${colors.apricot} 560px, ${colors.cream} 760px)`
+// Night turns to dawn between the form and the questions.
+const sunrise = `linear-gradient(to bottom, ${colors.night} 0%, ${colors.plum} 35%, ${colors.sunset} 62%, ${colors.apricot} 80%, ${colors.cream} 100%)`
 
 export default function ContactPage() {
   return (
     <>
       <PageHero page={pages.contact} />
       <Enquiry />
-      <div className="h-24 bg-night" aria-hidden="true" />
-      <Faq gradient={sunrise} background="cream" moment="Sunrise" icon="sunrise" />
+      <div
+        data-moment="Sunrise"
+        data-tone="dark"
+        data-icon="sunrise"
+        data-sky={colors.plum}
+        className="h-[55vh] min-h-[320px]"
+        style={{ background: sunrise }}
+        aria-hidden="true"
+      />
+      <Faq previous="cream" background="cream" moment="Sunrise" icon="sunrise" />
     </>
   )
 }

@@ -5,7 +5,7 @@ import { GaraMark } from './Gara'
 import MomentIcon from './MomentIcon'
 import Reveal from './Reveal'
 
-export function Interlude({ children, previous, background, tone, moment, icon, id, className = '', blendDistance, gradient }) {
+export function Interlude({ children, previous, background, tone, moment, icon, id, className = '', blendDistance }) {
   return (
     <section
       id={id}
@@ -14,7 +14,7 @@ export function Interlude({ children, previous, background, tone, moment, icon, 
       data-icon={icon}
       data-sky={background ? colors[background] : undefined}
       className={`relative overflow-hidden ${tone === 'dark' ? 'text-cream' : 'text-ink'} ${className}`}
-      style={gradient ? { background: gradient } : background ? blend(previous, background, blendDistance) : undefined}
+      style={background ? blend(previous, background, blendDistance) : undefined}
     >
       {children}
     </section>

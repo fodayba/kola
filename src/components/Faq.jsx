@@ -6,11 +6,11 @@ import { ease } from '../theme'
 import { Interlude } from './Chapter'
 import Reveal from './Reveal'
 
-export default function Faq({ previous = 'apricot', background = 'dusk', moment = 'Sunset', icon = 'sunset', blendDistance, gradient }) {
+export default function Faq({ previous = 'apricot', background = 'dusk', moment = 'Sunset', icon = 'sunset', blendDistance }) {
   const [open, setOpen] = useState(0)
 
   return (
-    <Interlude id="faq" previous={previous} background={background} blendDistance={blendDistance} gradient={gradient} tone="light" moment={moment} icon={icon} className="py-24 sm:py-32">
+    <Interlude id="faq" previous={previous} background={background} blendDistance={blendDistance} tone="light" moment={moment} icon={icon} className="py-24 sm:py-32">
       <div className="shell grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <p className="label text-plum">Good to know</p>
